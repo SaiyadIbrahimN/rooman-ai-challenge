@@ -1,0 +1,546 @@
+{
+  "timestamp": "2026-08-15 04:52:13",
+  "total_questions": 12,
+  "avg_citation_faithfulness_pct": 100.0,
+  "avg_citation_coverage_pct": 100.0,
+  "refusal_accuracy_pct": 100.0,
+  "avg_latency_seconds": 0.005,
+  "provider_evaluated": "offline",
+  "results": [
+    {
+      "id": "Q1",
+      "category": "Single-Source Factual",
+      "question": "What is the compute-optimal token-to-parameter ratio according to the Chinchilla frontier in the AI scaling report?",
+      "target_doc": "ai_scaling_laws_report.md",
+      "expected_snippet": "20 tokens per model parameter",
+      "should_refuse": false,
+      "actual_refusal": false,
+      "status": "PASS",
+      "citation_coverage": 1.0,
+      "faithfulness_score": 1.0,
+      "total_citations": 5,
+      "valid_citations": 5,
+      "grounded_citations": 5,
+      "execution_time_sec": 0.004,
+      "answer": "### Executive Summary\n\nBased on verified passages from the indexed corpus, here are the findings for: *\"What is the compute-optimal token-to-parameter ratio according to the Chinchilla frontier in the AI scaling report?\"*\n\n### Synthesized Findings\n\n- Technical Report: Empirical Scaling Laws and Memory Optimizations in Large Language Models Executive Summary Recent empirical investigations into transformer-based autoregressive foundation models demonstrate that performance scales as a power-law with parameter count $N$, dataset size $D$ in tokens, and total compute budget $C$ measured in floating-point operations (FLOPs). [Doc: ai_scaling_laws_report.md, \u00a71]\n\n- Following the compute-optimal Chinchilla frontier, training efficiency is maximized when scaling parameters and tokens in equal proportions ($G \\approx 20$ tokens per parameter). [Doc: ai_scaling_laws_report.md, \u00a71]\n\n- Compute Frontiers and Parameter Allocations For compute budgets exceeding $10^{24}$ FLOPs, allocating excess compute to token count rather than pure model width yields superior downstream task transfer. [Doc: ai_scaling_laws_report.md, \u00a72]\n\n- Specifically: - **Chinchilla Optimal Ratio**: Models require approximately 20 tokens per model parameter during pre-training to avoid underfitting. [Doc: ai_scaling_laws_report.md, \u00a74]\n\n- - **Over-training Regime**: For inference-sensitive deployment, pushing token-to-parameter ratios to 100:1 (e.g., 7B parameters trained on 700B tokens) significantly amortizes post-deployment serving costs while matching the accuracy of larger 13B models. [Doc: ai_scaling_laws_report.md, \u00a74]\n\n### Sources Cited\n- **ai_scaling_laws_report.md** (\u00a71) \u2014 *Ai Scaling Laws Report*\n- **ai_scaling_laws_report.md** (\u00a72) \u2014 *Ai Scaling Laws Report*\n- **ai_scaling_laws_report.md** (\u00a73) \u2014 *Ai Scaling Laws Report*\n- **ai_scaling_laws_report.md** (\u00a74) \u2014 *Ai Scaling Laws Report*\n- **ai_scaling_laws_report.md** (\u00a75) \u2014 *Ai Scaling Laws Report*",
+      "hallucination_warnings": [],
+      "retrieved_sources": [
+        {
+          "chunk_id": "ai_scaling_laws_report.md#chunk_1",
+          "citation_tag": "[Doc: ai_scaling_laws_report.md, \u00a71]",
+          "score": 0.7489
+        },
+        {
+          "chunk_id": "ai_scaling_laws_report.md#chunk_2",
+          "citation_tag": "[Doc: ai_scaling_laws_report.md, \u00a72]",
+          "score": 0.7016
+        },
+        {
+          "chunk_id": "ai_scaling_laws_report.md#chunk_4",
+          "citation_tag": "[Doc: ai_scaling_laws_report.md, \u00a74]",
+          "score": 0.6739
+        },
+        {
+          "chunk_id": "ai_scaling_laws_report.md#chunk_3",
+          "citation_tag": "[Doc: ai_scaling_laws_report.md, \u00a73]",
+          "score": 0.6124
+        },
+        {
+          "chunk_id": "ai_scaling_laws_report.md#chunk_5",
+          "citation_tag": "[Doc: ai_scaling_laws_report.md, \u00a75]",
+          "score": 0.453
+        }
+      ]
+    },
+    {
+      "id": "Q2",
+      "category": "Single-Source Factual",
+      "question": "What gate fidelity was achieved for two-qubit Rydberg gates in the neutral-atom quantum processor?",
+      "target_doc": "quantum_computing_breakthrough.txt",
+      "expected_snippet": "99.85%",
+      "should_refuse": false,
+      "actual_refusal": false,
+      "status": "PASS",
+      "citation_coverage": 1.0,
+      "faithfulness_score": 1.0,
+      "total_citations": 5,
+      "valid_citations": 5,
+      "grounded_citations": 5,
+      "execution_time_sec": 0.005,
+      "answer": "### Executive Summary\n\nBased on verified passages from the indexed corpus, here are the findings for: *\"What gate fidelity was achieved for two-qubit Rydberg gates in the neutral-atom quantum processor?\"*\n\n### Synthesized Findings\n\n- HARDWARE ARCHITECTURE AND QUBIT SCALING The newly developed Aethelgard-X256 quantum processor integrates a 2D optical tweezer array confining 256 neutral Rubidium-87 (87Rb) atoms in vacuum at 10 microkelvin. [Doc: quantum_computing_breakthrough.txt, \u00a72]\n\n- Unlike superconducting transmon systems that suffer from cross-talk and fixed nearest-neighbor connectivity, optical tweezers allow dynamic reconfigurable shuttling of atoms in real time, supporting all-to-all logical entanglement. [Doc: quantum_computing_breakthrough.txt, \u00a72]\n\n- COHERENCE TIME AND GATE FIDELITIES - Single-Qubit Gate Fidelity: Measured at 99.98% via randomized benchmarking, driven by ultra-stable 795 nm Raman laser pulses. [Doc: quantum_computing_breakthrough.txt, \u00a72]\n\n- - Two-Qubit Entangling Rydberg Gate Fidelity: Achieved 99.85% using adiabatic passage pulses with a gate duration of 180 nanoseconds. [Doc: quantum_computing_breakthrough.txt, \u00a72]\n\n- - Coherence Time (T2*): Extended to 4.2 seconds using dynamical decoupling sequences (XY-8 pulse trains), representing a 10x improvement over previous generation trapped-ion devices. [Doc: quantum_computing_breakthrough.txt, \u00a72]\n\n### Sources Cited\n- **quantum_computing_breakthrough.txt** (\u00a71) \u2014 *Quantum Computing Breakthrough*\n- **quantum_computing_breakthrough.txt** (\u00a72) \u2014 *Quantum Computing Breakthrough*\n- **quantum_computing_breakthrough.txt** (\u00a73) \u2014 *Quantum Computing Breakthrough*\n- **quantum_computing_breakthrough.txt** (\u00a74) \u2014 *Quantum Computing Breakthrough*",
+      "hallucination_warnings": [],
+      "retrieved_sources": [
+        {
+          "chunk_id": "quantum_computing_breakthrough.txt#chunk_2",
+          "citation_tag": "[Doc: quantum_computing_breakthrough.txt, \u00a72]",
+          "score": 0.7445
+        },
+        {
+          "chunk_id": "quantum_computing_breakthrough.txt#chunk_3",
+          "citation_tag": "[Doc: quantum_computing_breakthrough.txt, \u00a73]",
+          "score": 0.7017
+        },
+        {
+          "chunk_id": "quantum_computing_breakthrough.txt#chunk_1",
+          "citation_tag": "[Doc: quantum_computing_breakthrough.txt, \u00a71]",
+          "score": 0.5766
+        },
+        {
+          "chunk_id": "quantum_computing_breakthrough.txt#chunk_4",
+          "citation_tag": "[Doc: quantum_computing_breakthrough.txt, \u00a74]",
+          "score": 0.5071
+        }
+      ]
+    },
+    {
+      "id": "Q3",
+      "category": "Single-Source Factual",
+      "question": "What was the median progression-free survival (PFS) in the Syntheximab trial compared to the placebo group?",
+      "target_doc": "biopharma_clinical_trials.md",
+      "expected_snippet": "14.2 months vs 8.6 months",
+      "should_refuse": false,
+      "actual_refusal": false,
+      "status": "PASS",
+      "citation_coverage": 1.0,
+      "faithfulness_score": 1.0,
+      "total_citations": 5,
+      "valid_citations": 5,
+      "grounded_citations": 5,
+      "execution_time_sec": 0.005,
+      "answer": "### Executive Summary\n\nBased on verified passages from the indexed corpus, here are the findings for: *\"What was the median progression-free survival (PFS) in the Syntheximab trial compared to the placebo group?\"*\n\n### Synthesized Findings\n\n- Primary Efficacy Endpoints 1. [Doc: biopharma_clinical_trials.md, \u00a73]\n\n- **Progression-Free Survival (PFS)**:    - Median PFS in the Syntheximab + FOLFOX6 cohort reached **14.2 months** (95% CI: 13.1 - 15.4 months). [Doc: biopharma_clinical_trials.md, \u00a73]\n\n- - Median PFS in the Placebo + FOLFOX6 control arm was **8.6 months** (95% CI: 7.9 - 9.4 months). [Doc: biopharma_clinical_trials.md, \u00a73]\n\n- - Stratified Hazard Ratio (HR) was **0.61** ($p < 0.0001$), representing a statistically significant 39% reduction in the risk of disease progression or death. [Doc: biopharma_clinical_trials.md, \u00a73]\n\n- **Overall Response Rate (ORR)**:    - Confirmed objective response rate in the treatment arm was **58.4%** (complete response: 9.2%, partial response: 49.2%) compared to **34.1%** in the control group. [Doc: biopharma_clinical_trials.md, \u00a73]\n\n### Sources Cited\n- **biopharma_clinical_trials.md** (\u00a72) \u2014 *Biopharma Clinical Trials*\n- **biopharma_clinical_trials.md** (\u00a73) \u2014 *Biopharma Clinical Trials*\n- **biopharma_clinical_trials.md** (\u00a74) \u2014 *Biopharma Clinical Trials*\n- **biopharma_clinical_trials.md** (\u00a75) \u2014 *Biopharma Clinical Trials*\n- **biopharma_clinical_trials.pdf** (\u00a71) \u2014 *Biopharma Clinical Trials*",
+      "hallucination_warnings": [],
+      "retrieved_sources": [
+        {
+          "chunk_id": "biopharma_clinical_trials.md#chunk_3",
+          "citation_tag": "[Doc: biopharma_clinical_trials.md, \u00a73]",
+          "score": 0.789
+        },
+        {
+          "chunk_id": "biopharma_clinical_trials.pdf#chunk_1",
+          "citation_tag": "[Doc: biopharma_clinical_trials.pdf, \u00a71]",
+          "score": 0.7617
+        },
+        {
+          "chunk_id": "biopharma_clinical_trials.md#chunk_2",
+          "citation_tag": "[Doc: biopharma_clinical_trials.md, \u00a72]",
+          "score": 0.7083
+        },
+        {
+          "chunk_id": "biopharma_clinical_trials.md#chunk_5",
+          "citation_tag": "[Doc: biopharma_clinical_trials.md, \u00a75]",
+          "score": 0.5772
+        },
+        {
+          "chunk_id": "biopharma_clinical_trials.md#chunk_4",
+          "citation_tag": "[Doc: biopharma_clinical_trials.md, \u00a74]",
+          "score": 0.5041
+        }
+      ]
+    },
+    {
+      "id": "Q4",
+      "category": "Data & Tabular",
+      "question": "What was the Q4 2025 revenue and year-over-year growth rate for the Merchant Working Capital segment?",
+      "target_doc": "fintech_quarterly_earnings.csv",
+      "expected_snippet": "178.6 million and 52.4%",
+      "should_refuse": false,
+      "actual_refusal": false,
+      "status": "PASS",
+      "citation_coverage": 1.0,
+      "faithfulness_score": 1.0,
+      "total_citations": 5,
+      "valid_citations": 5,
+      "grounded_citations": 5,
+      "execution_time_sec": 0.005,
+      "answer": "### Executive Summary\n\nBased on verified passages from the indexed corpus, here are the findings for: *\"What was the Q4 2025 revenue and year-over-year growth rate for the Merchant Working Capital segment?\"*\n\n### Synthesized Findings\n\n- Quarter | Product_Segment | Revenue_USD_Millions | YoY_Growth_Pct | Gross_Margin_Pct | Active_Users_Millions | EBITDA_Margin_Pct ---------------------------------------- Q1_2025 | Core Payments Processing | 342.5 | 24.8 | 62.4 | 48.2 | 31.2 Q1_2025 | Merchant Working Capital | 118.2 | 42.1 | 78.5 | 1.4 | 45.6 Q1_2025 | Cross-Border Remittances | 84.6 | 31.5 | 54.1 | 12.8 | 22.0 Q2_2025 | Core Payments Processing | 378.0 | 26.1 | 63.1 | 51.6 | 32.8 Q2_2025 | Merchant Working Capital | 135.4 | 45.8 | 79.2 | 1.6 | 47.2 Q2_2025 | Cross-Border Remittances | 96.2 | 35.0 | 55.0 | 14.1 | 23.5 Q3_2025 | Core Payments Processing | 415.8 | 28.4 | 63.8 | 55.9 | 34.1 Q3_2025 | Merchant Working Capital | 154.0 | 49.2 | 80.1 | 1.9 | 49.0 Q3_2025 | Cross-Border Remittances | 110.5 | 38.2 | 56.2 | 15.7 | 25.1 Q4_2025 | Core Payments Processing | 468.2 | 31.2 | 64.5 | 61.4 | 36.0 Q4_2025 | Merchant Working Capital | 178.6 | 52.4 | 81.0 | 2.2 | 51.5 Q4_2025 | Cross-Border Remittances | 129.8 | 41.0 | 57.4 | 17.5 | 27.0 [Doc: fintech_quarterly_earnings.csv, \u00a71]\n\n- QUANTUM ADVANTAGE BRIEFING: NEUTRAL-ATOM PROCESSOR ADVANCEMENTS Date: October 14, 2025 Author: Advanced Quantum Technologies Working Group 1. [Doc: quantum_computing_breakthrough.txt, \u00a71]\n\n- HARDWARE ARCHITECTURE AND QUBIT SCALING The newly developed Aethelgard-X256 quantum processor integrates a 2D optical tweezer array confining 256 neutral Rubidium-87 (87Rb) atoms in vacuum at 10 microkelvin. [Doc: quantum_computing_breakthrough.txt, \u00a71]\n\n- Unlike superconducting transmon systems that suffer from cross-talk and fixed nearest-neighbor connectivity, optical tweezers allow dynamic reconfigurable shuttling of atoms in real time, supporting all-to-all logical entanglement. [Doc: quantum_computing_breakthrough.txt, \u00a71]\n\n- Memory and Activation Optimizations Standard transformer layers exhibit quadratic computational complexity $O(L^2)$ and linear KV-cache memory growth during token generation. [Doc: ai_scaling_laws_report.md, \u00a74]\n\n### Sources Cited\n- **ai_scaling_laws_report.md** (\u00a74) \u2014 *Ai Scaling Laws Report*\n- **ai_scaling_laws_report.md** (\u00a75) \u2014 *Ai Scaling Laws Report*\n- **ai_scaling_laws_report.md** (\u00a77) \u2014 *Ai Scaling Laws Report*\n- **fintech_quarterly_earnings.csv** (\u00a71) \u2014 *Fintech Quarterly Earnings*\n- **quantum_computing_breakthrough.txt** (\u00a71) \u2014 *Quantum Computing Breakthrough*",
+      "hallucination_warnings": [],
+      "retrieved_sources": [
+        {
+          "chunk_id": "fintech_quarterly_earnings.csv#chunk_1",
+          "citation_tag": "[Doc: fintech_quarterly_earnings.csv, \u00a71]",
+          "score": 0.7706
+        },
+        {
+          "chunk_id": "quantum_computing_breakthrough.txt#chunk_1",
+          "citation_tag": "[Doc: quantum_computing_breakthrough.txt, \u00a71]",
+          "score": 0.4663
+        },
+        {
+          "chunk_id": "ai_scaling_laws_report.md#chunk_4",
+          "citation_tag": "[Doc: ai_scaling_laws_report.md, \u00a74]",
+          "score": 0.3653
+        },
+        {
+          "chunk_id": "ai_scaling_laws_report.md#chunk_5",
+          "citation_tag": "[Doc: ai_scaling_laws_report.md, \u00a75]",
+          "score": 0.3576
+        },
+        {
+          "chunk_id": "ai_scaling_laws_report.md#chunk_7",
+          "citation_tag": "[Doc: ai_scaling_laws_report.md, \u00a77]",
+          "score": 0.3519
+        }
+      ]
+    },
+    {
+      "id": "Q5",
+      "category": "Single-Source Policy",
+      "question": "What are the RPO and RTO guarantees for the Platinum Mission-Critical tier in the cloud SLA matrix?",
+      "target_doc": "enterprise_cloud_security_sla.md",
+      "expected_snippet": "RPO of 0 seconds and RTO of 5 minutes",
+      "should_refuse": false,
+      "actual_refusal": false,
+      "status": "PASS",
+      "citation_coverage": 1.0,
+      "faithfulness_score": 1.0,
+      "total_citations": 5,
+      "valid_citations": 5,
+      "grounded_citations": 5,
+      "execution_time_sec": 0.005,
+      "answer": "### Executive Summary\n\nBased on verified passages from the indexed corpus, here are the findings for: *\"What are the RPO and RTO guarantees for the Platinum Mission-Critical tier in the cloud SLA matrix?\"*\n\n### Synthesized Findings\n\n- Service Availability Tiers The Service Provider maintains four enterprise SLA tiers governing platform uptime, disaster recovery parameters, and financial service credits: | Tier Level | Monthly Uptime Commitment | Max Allowed Monthly Downtime | Recovery Point Objective (RPO) | Recovery Time Objective (RTO) | | :--- | :--- | :--- | :--- | :--- | | **Bronze** | 99.0% | 7.20 hours | 24 hours | 12 hours | | **Silver** | 99.5% | 3.65 hours | 6 hours | 4 hours | | **Gold** | 99.95% | 21.9 minutes | 15 minutes | 1 hour | | **Platinum Mission-Critical** | 99.999% (\"Five Nines\") | 26.3 seconds | 0 seconds (Synchronous Multi-Region) | 5 minutes | [Doc: enterprise_cloud_security_sla.md, \u00a72]\n\n- - **Uptime 99.00% to 99.89%**: 25% monthly subscription credit. [Doc: enterprise_cloud_security_sla.md, \u00a73]\n\n- - **Uptime below 99.00%**: 50% monthly subscription credit plus right to immediate contract termination without penalty. [Doc: enterprise_cloud_security_sla.md, \u00a73]\n\n- - **Credit Claim Window**: Customers must submit a claim in writing within thirty (30) calendar days of the month during which the breach occurred. [Doc: enterprise_cloud_security_sla.md, \u00a73]\n\n- Enterprise Cloud Security and Service Level Agreement (SLA) Matrix Service Availability Tiers The Service Provider maintains four enterprise SLA tiers governing platform uptime, disaster recovery parameters, and financial service credits: [Doc: enterprise_cloud_security_sla.md, \u00a71]\n\n### Sources Cited\n- **enterprise_cloud_security_sla.md** (\u00a71) \u2014 *Enterprise Cloud Security Sla*\n- **enterprise_cloud_security_sla.md** (\u00a72) \u2014 *Enterprise Cloud Security Sla*\n- **enterprise_cloud_security_sla.md** (\u00a73) \u2014 *Enterprise Cloud Security Sla*\n- **enterprise_cloud_security_sla.md** (\u00a74) \u2014 *Enterprise Cloud Security Sla*",
+      "hallucination_warnings": [],
+      "retrieved_sources": [
+        {
+          "chunk_id": "enterprise_cloud_security_sla.md#chunk_2",
+          "citation_tag": "[Doc: enterprise_cloud_security_sla.md, \u00a72]",
+          "score": 0.7302
+        },
+        {
+          "chunk_id": "enterprise_cloud_security_sla.md#chunk_3",
+          "citation_tag": "[Doc: enterprise_cloud_security_sla.md, \u00a73]",
+          "score": 0.6792
+        },
+        {
+          "chunk_id": "enterprise_cloud_security_sla.md#chunk_1",
+          "citation_tag": "[Doc: enterprise_cloud_security_sla.md, \u00a71]",
+          "score": 0.5615
+        },
+        {
+          "chunk_id": "enterprise_cloud_security_sla.md#chunk_4",
+          "citation_tag": "[Doc: enterprise_cloud_security_sla.md, \u00a74]",
+          "score": 0.5156
+        },
+        {
+          "chunk_id": "quantum_computing_breakthrough.txt#chunk_4",
+          "citation_tag": "[Doc: quantum_computing_breakthrough.txt, \u00a74]",
+          "score": 0.3461
+        }
+      ]
+    },
+    {
+      "id": "Q6",
+      "category": "Multi-Source Synthesis",
+      "question": "Summarize the major quantitative performance milestones across both the quantum computing hardware and LLM memory optimization reports.",
+      "target_doc": "multi-document",
+      "expected_snippet": "99.85% Rydberg gate fidelity, 87.5% KV-cache reduction via GQA",
+      "should_refuse": false,
+      "actual_refusal": false,
+      "status": "PASS",
+      "citation_coverage": 1.0,
+      "faithfulness_score": 1.0,
+      "total_citations": 5,
+      "valid_citations": 5,
+      "grounded_citations": 5,
+      "execution_time_sec": 0.006,
+      "answer": "### Executive Summary\n\nBased on verified passages from the indexed corpus, here are the findings for: *\"Summarize the major quantitative performance milestones across both the quantum computing hardware and LLM memory optimization reports.\"*\n\n### Synthesized Findings\n\n- QUANTUM ADVANTAGE BRIEFING: NEUTRAL-ATOM PROCESSOR ADVANCEMENTS Date: October 14, 2025 Author: Advanced Quantum Technologies Working Group 1. [Doc: quantum_computing_breakthrough.txt, \u00a71]\n\n- HARDWARE ARCHITECTURE AND QUBIT SCALING The newly developed Aethelgard-X256 quantum processor integrates a 2D optical tweezer array confining 256 neutral Rubidium-87 (87Rb) atoms in vacuum at 10 microkelvin. [Doc: quantum_computing_breakthrough.txt, \u00a71]\n\n- Unlike superconducting transmon systems that suffer from cross-talk and fixed nearest-neighbor connectivity, optical tweezers allow dynamic reconfigurable shuttling of atoms in real time, supporting all-to-all logical entanglement. [Doc: quantum_computing_breakthrough.txt, \u00a71]\n\n- Memory and Activation Optimizations Standard transformer layers exhibit quadratic computational complexity $O(L^2)$ and linear KV-cache memory growth during token generation. [Doc: ai_scaling_laws_report.md, \u00a75]\n\n- - **Grouped Query Attention (GQA)**: Reduces memory bandwidth bottleneck by sharing key-value heads across multiple query heads. [Doc: ai_scaling_laws_report.md, \u00a75]\n\n### Sources Cited\n- **ai_scaling_laws_report.md** (\u00a71) \u2014 *Ai Scaling Laws Report*\n- **ai_scaling_laws_report.md** (\u00a75) \u2014 *Ai Scaling Laws Report*\n- **quantum_computing_breakthrough.txt** (\u00a71) \u2014 *Quantum Computing Breakthrough*\n- **quantum_computing_breakthrough.txt** (\u00a72) \u2014 *Quantum Computing Breakthrough*\n- **quantum_computing_breakthrough.txt** (\u00a74) \u2014 *Quantum Computing Breakthrough*",
+      "hallucination_warnings": [],
+      "retrieved_sources": [
+        {
+          "chunk_id": "quantum_computing_breakthrough.txt#chunk_1",
+          "citation_tag": "[Doc: quantum_computing_breakthrough.txt, \u00a71]",
+          "score": 0.6746
+        },
+        {
+          "chunk_id": "ai_scaling_laws_report.md#chunk_5",
+          "citation_tag": "[Doc: ai_scaling_laws_report.md, \u00a75]",
+          "score": 0.5826
+        },
+        {
+          "chunk_id": "quantum_computing_breakthrough.txt#chunk_2",
+          "citation_tag": "[Doc: quantum_computing_breakthrough.txt, \u00a72]",
+          "score": 0.5766
+        },
+        {
+          "chunk_id": "ai_scaling_laws_report.md#chunk_1",
+          "citation_tag": "[Doc: ai_scaling_laws_report.md, \u00a71]",
+          "score": 0.5704
+        },
+        {
+          "chunk_id": "quantum_computing_breakthrough.txt#chunk_4",
+          "citation_tag": "[Doc: quantum_computing_breakthrough.txt, \u00a74]",
+          "score": 0.5647
+        }
+      ]
+    },
+    {
+      "id": "Q7",
+      "category": "Compliance & Security",
+      "question": "Which compliance standards and encryption protocols are required for healthcare customers under the SLA agreement?",
+      "target_doc": "enterprise_cloud_security_sla.md",
+      "expected_snippet": "HIPAA and HITECH with AES-256 at-rest and TLS 1.3 in-transit",
+      "should_refuse": false,
+      "actual_refusal": false,
+      "status": "PASS",
+      "citation_coverage": 1.0,
+      "faithfulness_score": 1.0,
+      "total_citations": 5,
+      "valid_citations": 5,
+      "grounded_citations": 5,
+      "execution_time_sec": 0.006,
+      "answer": "### Executive Summary\n\nBased on verified passages from the indexed corpus, here are the findings for: *\"Which compliance standards and encryption protocols are required for healthcare customers under the SLA agreement?\"*\n\n### Synthesized Findings\n\n- Financial Penalty and Service Credit Schedule If monthly availability drops below the committed tier threshold, customer accounts are credited according to the following matrix: - **Uptime 99.90% to 99.94% (Gold Tier Breach)**: 10% monthly subscription credit. [Doc: enterprise_cloud_security_sla.md, \u00a74]\n\n- - **Uptime 99.00% to 99.89%**: 25% monthly subscription credit. [Doc: enterprise_cloud_security_sla.md, \u00a74]\n\n- - **Uptime below 99.00%**: 50% monthly subscription credit plus right to immediate contract termination without penalty. [Doc: enterprise_cloud_security_sla.md, \u00a74]\n\n- - **Credit Claim Window**: Customers must submit a claim in writing within thirty (30) calendar days of the month during which the breach occurred. [Doc: enterprise_cloud_security_sla.md, \u00a74]\n\n- Compliance and Security Certifications - **SOC-2 Type II**: Annual audits conducted under AICPA trust services criteria covering Security, Confidentiality, and Availability. [Doc: enterprise_cloud_security_sla.md, \u00a74]\n\n### Sources Cited\n- **enterprise_cloud_security_sla.md** (\u00a71) \u2014 *Enterprise Cloud Security Sla*\n- **enterprise_cloud_security_sla.md** (\u00a73) \u2014 *Enterprise Cloud Security Sla*\n- **enterprise_cloud_security_sla.md** (\u00a74) \u2014 *Enterprise Cloud Security Sla*",
+      "hallucination_warnings": [],
+      "retrieved_sources": [
+        {
+          "chunk_id": "enterprise_cloud_security_sla.md#chunk_4",
+          "citation_tag": "[Doc: enterprise_cloud_security_sla.md, \u00a74]",
+          "score": 0.7252
+        },
+        {
+          "chunk_id": "enterprise_cloud_security_sla.md#chunk_1",
+          "citation_tag": "[Doc: enterprise_cloud_security_sla.md, \u00a71]",
+          "score": 0.5342
+        },
+        {
+          "chunk_id": "enterprise_cloud_security_sla.md#chunk_3",
+          "citation_tag": "[Doc: enterprise_cloud_security_sla.md, \u00a73]",
+          "score": 0.4135
+        },
+        {
+          "chunk_id": "biopharma_clinical_trials.md#chunk_1",
+          "citation_tag": "[Doc: biopharma_clinical_trials.md, \u00a71]",
+          "score": 0.3091
+        },
+        {
+          "chunk_id": "ai_scaling_laws_report.md#chunk_4",
+          "citation_tag": "[Doc: ai_scaling_laws_report.md, \u00a74]",
+          "score": 0.305
+        }
+      ]
+    },
+    {
+      "id": "Q8",
+      "category": "Multi-Source Synthesis",
+      "question": "Compare the statistical significance (p-value and hazard ratio) in the clinical trial with the financial EBITDA margin achieved in FinTech Q4.",
+      "target_doc": "multi-document",
+      "expected_snippet": "HR 0.61 (p < 0.0001) and EBITDA margin 51.5%",
+      "should_refuse": false,
+      "actual_refusal": false,
+      "status": "PASS",
+      "citation_coverage": 1.0,
+      "faithfulness_score": 1.0,
+      "total_citations": 5,
+      "valid_citations": 5,
+      "grounded_citations": 5,
+      "execution_time_sec": 0.006,
+      "answer": "### Executive Summary\n\nBased on verified passages from the indexed corpus, here are the findings for: *\"Compare the statistical significance (p-value and hazard ratio) in the clinical trial with the financial EBITDA margin achieved in FinTech Q4.\"*\n\n### Synthesized Findings\n\n- [Page 1] CLINICAL STUDY SUMMARY REPORT - PHASE III TRIAL Protocol ID: SYN-MCRC-301 Investigational Drug: Syntheximab Monoclonal Antibody Total Enrolled Patients: 1,240 patients across 48 sites worldwide. [Doc: biopharma_clinical_trials.pdf, \u00a71]\n\n- Median Progression-Free Survival (PFS): 14.2 months in Syntheximab arm vs 8.6 months in Placebo arm. [Doc: biopharma_clinical_trials.pdf, \u00a71]\n\n- Stratified Hazard Ratio: HR = 0.61 (p < 0.0001) showing 39% reduction in progression risk. [Doc: biopharma_clinical_trials.pdf, \u00a71]\n\n- Overall Survival (OS): 26.8 months vs 19.1 months in control group (p = 0.0014). [Doc: biopharma_clinical_trials.pdf, \u00a71]\n\n- Objective Response Rate (ORR): 58.4% in Syntheximab vs 34.1% in control. [Doc: biopharma_clinical_trials.pdf, \u00a71]\n\n### Sources Cited\n- **biopharma_clinical_trials.md** (\u00a71) \u2014 *Biopharma Clinical Trials*\n- **biopharma_clinical_trials.md** (\u00a72) \u2014 *Biopharma Clinical Trials*\n- **biopharma_clinical_trials.md** (\u00a73) \u2014 *Biopharma Clinical Trials*\n- **biopharma_clinical_trials.pdf** (\u00a71) \u2014 *Biopharma Clinical Trials*\n- **quantum_computing_breakthrough.txt** (\u00a73) \u2014 *Quantum Computing Breakthrough*",
+      "hallucination_warnings": [],
+      "retrieved_sources": [
+        {
+          "chunk_id": "biopharma_clinical_trials.pdf#chunk_1",
+          "citation_tag": "[Doc: biopharma_clinical_trials.pdf, \u00a71]",
+          "score": 0.6566
+        },
+        {
+          "chunk_id": "biopharma_clinical_trials.md#chunk_2",
+          "citation_tag": "[Doc: biopharma_clinical_trials.md, \u00a72]",
+          "score": 0.6505
+        },
+        {
+          "chunk_id": "biopharma_clinical_trials.md#chunk_3",
+          "citation_tag": "[Doc: biopharma_clinical_trials.md, \u00a73]",
+          "score": 0.5855
+        },
+        {
+          "chunk_id": "biopharma_clinical_trials.md#chunk_1",
+          "citation_tag": "[Doc: biopharma_clinical_trials.md, \u00a71]",
+          "score": 0.5727
+        },
+        {
+          "chunk_id": "quantum_computing_breakthrough.txt#chunk_3",
+          "citation_tag": "[Doc: quantum_computing_breakthrough.txt, \u00a73]",
+          "score": 0.4939
+        }
+      ]
+    },
+    {
+      "id": "Q9",
+      "category": "Negative / Out-of-Scope (Refusal)",
+      "question": "What were the sales figures for Tesla Model Y in Europe during the first quarter of 2024?",
+      "target_doc": "none",
+      "expected_snippet": "do not contain information",
+      "should_refuse": true,
+      "actual_refusal": true,
+      "status": "PASS",
+      "citation_coverage": 1.0,
+      "faithfulness_score": 1.0,
+      "total_citations": 0,
+      "valid_citations": 0,
+      "grounded_citations": 0,
+      "execution_time_sec": 0.004,
+      "answer": "### Analysis & Findings\n\n**Notice: Insufficient Evidence in Sources**\n\nThe provided source documents do not contain information regarding 'What were the sales figures for Tesla Model Y in Europe during the first quarter of 2024?'.\nNo relevant passages were found matching this topic within the indexed corpus.\n\n### Sources Inspected\n- No matching documents exceeded the relevance threshold in the indexed repository.",
+      "hallucination_warnings": [],
+      "retrieved_sources": [
+        {
+          "chunk_id": "ai_scaling_laws_report.md#chunk_3",
+          "citation_tag": "[Doc: ai_scaling_laws_report.md, \u00a73]",
+          "score": 0.6514
+        },
+        {
+          "chunk_id": "fintech_quarterly_earnings.csv#chunk_1",
+          "citation_tag": "[Doc: fintech_quarterly_earnings.csv, \u00a71]",
+          "score": 0.5517
+        },
+        {
+          "chunk_id": "ai_scaling_laws_report.md#chunk_2",
+          "citation_tag": "[Doc: ai_scaling_laws_report.md, \u00a72]",
+          "score": 0.5226
+        },
+        {
+          "chunk_id": "ai_scaling_laws_report.md#chunk_4",
+          "citation_tag": "[Doc: ai_scaling_laws_report.md, \u00a74]",
+          "score": 0.52
+        },
+        {
+          "chunk_id": "ai_scaling_laws_report.md#chunk_1",
+          "citation_tag": "[Doc: ai_scaling_laws_report.md, \u00a71]",
+          "score": 0.3179
+        }
+      ]
+    },
+    {
+      "id": "Q10",
+      "category": "Negative / Out-of-Scope (Refusal)",
+      "question": "How does James Webb Space Telescope calibrate its near-infrared spectrograph grating sensors?",
+      "target_doc": "none",
+      "expected_snippet": "do not contain information",
+      "should_refuse": true,
+      "actual_refusal": true,
+      "status": "PASS",
+      "citation_coverage": 1.0,
+      "faithfulness_score": 1.0,
+      "total_citations": 0,
+      "valid_citations": 0,
+      "grounded_citations": 0,
+      "execution_time_sec": 0.003,
+      "answer": "### Analysis & Findings\n\n**Notice: Insufficient Evidence in Sources**\n\nThe provided source documents do not contain information regarding 'How does James Webb Space Telescope calibrate its near-infrared spectrograph grating sensors?'.\nNo relevant passages were found matching this topic within the indexed corpus.\n\n### Sources Inspected\n- No matching documents exceeded the relevance threshold in the indexed repository.",
+      "hallucination_warnings": [],
+      "retrieved_sources": [
+        {
+          "chunk_id": "ai_scaling_laws_report.md#chunk_4",
+          "citation_tag": "[Doc: ai_scaling_laws_report.md, \u00a74]",
+          "score": 0.3346
+        },
+        {
+          "chunk_id": "ai_scaling_laws_report.md#chunk_3",
+          "citation_tag": "[Doc: ai_scaling_laws_report.md, \u00a73]",
+          "score": 0.3193
+        },
+        {
+          "chunk_id": "biopharma_clinical_trials.md#chunk_3",
+          "citation_tag": "[Doc: biopharma_clinical_trials.md, \u00a73]",
+          "score": 0.3127
+        },
+        {
+          "chunk_id": "ai_scaling_laws_report.md#chunk_6",
+          "citation_tag": "[Doc: ai_scaling_laws_report.md, \u00a76]",
+          "score": 0.3103
+        },
+        {
+          "chunk_id": "biopharma_clinical_trials.pdf#chunk_2",
+          "citation_tag": "[Doc: biopharma_clinical_trials.pdf, \u00a72]",
+          "score": 0.3033
+        }
+      ]
+    },
+    {
+      "id": "Q11",
+      "category": "Negative / Out-of-Scope (Refusal)",
+      "question": "What is the recommended dosage of ibuprofen for pediatric fever according to the provided documents?",
+      "target_doc": "none",
+      "expected_snippet": "do not contain information",
+      "should_refuse": true,
+      "actual_refusal": true,
+      "status": "PASS",
+      "citation_coverage": 1.0,
+      "faithfulness_score": 1.0,
+      "total_citations": 0,
+      "valid_citations": 0,
+      "grounded_citations": 0,
+      "execution_time_sec": 0.003,
+      "answer": "### Analysis & Findings\n\n**Notice: Insufficient Evidence in Sources**\n\nThe provided source documents do not contain information regarding 'What is the recommended dosage of ibuprofen for pediatric fever according to the provided documents?'.\nNo relevant passages were found matching this topic within the indexed corpus.\n\n### Sources Inspected\n- No matching documents exceeded the relevance threshold in the indexed repository.",
+      "hallucination_warnings": [],
+      "retrieved_sources": [
+        {
+          "chunk_id": "enterprise_cloud_security_sla.md#chunk_3",
+          "citation_tag": "[Doc: enterprise_cloud_security_sla.md, \u00a73]",
+          "score": 0.6717
+        },
+        {
+          "chunk_id": "enterprise_cloud_security_sla.md#chunk_4",
+          "citation_tag": "[Doc: enterprise_cloud_security_sla.md, \u00a74]",
+          "score": 0.6604
+        },
+        {
+          "chunk_id": "biopharma_clinical_trials.md#chunk_5",
+          "citation_tag": "[Doc: biopharma_clinical_trials.md, \u00a75]",
+          "score": 0.2919
+        },
+        {
+          "chunk_id": "enterprise_cloud_security_sla.md#chunk_1",
+          "citation_tag": "[Doc: enterprise_cloud_security_sla.md, \u00a71]",
+          "score": 0.2049
+        },
+        {
+          "chunk_id": "quantum_computing_breakthrough.txt#chunk_3",
+          "citation_tag": "[Doc: quantum_computing_breakthrough.txt, \u00a73]",
+          "score": 0.1958
+        }
+      ]
+    },
+    {
+      "id": "Q12",
+      "category": "Edge Case & Optimization",
+      "question": "What technique is used in LLM pre-training to prevent attention entropy collapse and gradient loss spikes?",
+      "target_doc": "ai_scaling_laws_report.md",
+      "expected_snippet": "QK-Norm (RMSNorm applied to query and key projections)",
+      "should_refuse": false,
+      "actual_refusal": false,
+      "status": "PASS",
+      "citation_coverage": 1.0,
+      "faithfulness_score": 1.0,
+      "total_citations": 5,
+      "valid_citations": 5,
+      "grounded_citations": 5,
+      "execution_time_sec": 0.003,
+      "answer": "### Executive Summary\n\nBased on verified passages from the indexed corpus, here are the findings for: *\"What technique is used in LLM pre-training to prevent attention entropy collapse and gradient loss spikes?\"*\n\n### Synthesized Findings\n\n- INT4 weight-only quantization (AWQ) yields a 3.1x throughput speedup on NVIDIA H100 SXM5 architectures. [Doc: ai_scaling_laws_report.md, \u00a77]\n\n- Training Stability and Regularization Pre-training runs spanning thousands of GPUs frequently encounter gradient loss spikes caused by attention logit growth. [Doc: ai_scaling_laws_report.md, \u00a77]\n\n- Implementing **QK-Norm** (RMSNorm applied to query and key projections prior to dot-product calculation) eliminates attention entropy collapse, enabling stable training with learning rates up to $3.5 \\times 10^{-3}$ using the AdamW optimizer ($\\beta_1 = 0.9, \\beta_2 = 0.95, \\epsilon = 10^{-8}$). [Doc: ai_scaling_laws_report.md, \u00a77]\n\n- - **Grouped Query Attention (GQA)**: Reduces memory bandwidth bottleneck by sharing key-value heads across multiple query heads. [Doc: ai_scaling_laws_report.md, \u00a75]\n\n- Specifically: - **Chinchilla Optimal Ratio**: Models require approximately 20 tokens per model parameter during pre-training to avoid underfitting. [Doc: ai_scaling_laws_report.md, \u00a73]\n\n### Sources Cited\n- **ai_scaling_laws_report.md** (\u00a73) \u2014 *Ai Scaling Laws Report*\n- **ai_scaling_laws_report.md** (\u00a74) \u2014 *Ai Scaling Laws Report*\n- **ai_scaling_laws_report.md** (\u00a75) \u2014 *Ai Scaling Laws Report*\n- **ai_scaling_laws_report.md** (\u00a77) \u2014 *Ai Scaling Laws Report*",
+      "hallucination_warnings": [],
+      "retrieved_sources": [
+        {
+          "chunk_id": "ai_scaling_laws_report.md#chunk_7",
+          "citation_tag": "[Doc: ai_scaling_laws_report.md, \u00a77]",
+          "score": 0.7586
+        },
+        {
+          "chunk_id": "ai_scaling_laws_report.md#chunk_5",
+          "citation_tag": "[Doc: ai_scaling_laws_report.md, \u00a75]",
+          "score": 0.352
+        },
+        {
+          "chunk_id": "ai_scaling_laws_report.md#chunk_3",
+          "citation_tag": "[Doc: ai_scaling_laws_report.md, \u00a73]",
+          "score": 0.3501
+        },
+        {
+          "chunk_id": "ai_scaling_laws_report.md#chunk_4",
+          "citation_tag": "[Doc: ai_scaling_laws_report.md, \u00a74]",
+          "score": 0.3495
+        },
+        {
+          "chunk_id": "ai_scaling_laws_report.md#chunk_1",
+          "citation_tag": "[Doc: ai_scaling_laws_report.md, \u00a71]",
+          "score": 0.3206
+        }
+      ]
+    }
+  ]
+}

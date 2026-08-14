@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OmniCite AI — Grounded Research Agent with Claim-Level Citations</title>
+  <meta name="description" content="State-of-the-art AI Research Assistant featuring hybrid retrieval, claim-level source citation tracking, anti-hallucination verification, and out-of-scope fallback refusal.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Top Navigation Header -->
+    <header class="app-header">
+      <div class="header-brand">
+        <div class="brand-badge">
+          <span class="pulse-indicator"></span>
+          <span class="brand-icon">⚡</span>
+        </div>
+        <div class="brand-text">
+          <h1>OmniCite AI</h1>
+          <span class="brand-sub">Research Agent with Claim-Level Citations</span>
+        </div>
+      </div>
+
+      <nav class="header-nav">
+        <button class="nav-tab active" data-tab="research-tab" id="tab-research">
+          <span class="icon">🔬</span> Research Lab
+        </button>
+        <button class="nav-tab" data-tab="corpus-tab" id="tab-corpus">
+          <span class="icon">📂</span> Document Corpus (<span id="nav-doc-count">0</span>)
+        </button>
+        <button class="nav-tab" data-tab="benchmark-tab" id="tab-benchmark">
+          <span class="icon">📊</span> Benchmark Scorecard
+        </button>
+      </nav>
+
+      <div class="header-status">
+        <div class="provider-pill">
+          <span class="pill-label">ENGINE:</span>
+          <select id="provider-select" class="provider-dropdown">
+            <option value="offline">Offline / Mock (Deterministic)</option>
+            <option value="gemini">Google Gemini 1.5</option>
+            <option value="openai">OpenAI GPT-4o-Mini</option>
+            <option value="groq">Groq LLaMA 3.1 70B</option>
+            <option value="anthropic">Claude 3.5 Haiku</option>
+            <option value="ollama">Ollama Local LLM</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="app-main">
+      
+      <!-- TAB 1: RESEARCH LAB -->
+      <section id="research-tab" class="tab-view active">
+        <div class="research-grid">
+          
+          <!-- Left Column: Search & Quick Prompts -->
+          <div class="query-panel glass-card">
+            <div class="panel-header">
+              <h3>Ask Research Question</h3>
+              <span class="tag-badge">Hybrid RRF Retrieval</span>
+            </div>
+
+            <form id="search-form" class="search-form">
+              <div class="textarea-wrapper">
+                <textarea 
+                  id="query-input" 
+                  rows="4" 
+                  placeholder="Ask a technical or factual question across loaded documents (e.g., 'What is the Chinchilla optimal ratio and how does GQA reduce KV cache?')..."
+                  required
+                ></textarea>
+              </div>
+
+              <div class="query-actions">
+                <div class="top-k-slider">
+                  <label for="top-k-input">Top Chunks (k): <span id="top-k-val">5</span></label>
+                  <input type="range" id="top-k-input" min="1" max="10" value="5" step="1">
+                </div>
+                <button type="submit" id="btn-submit-query" class="btn-primary">
+                  <span class="btn-icon">⚡</span> Synthesize Answer
+                </button>
+              </div>
+            </form>
+
+            <div class="preset-queries">
+              <h4>Preset Sample Queries</h4>
+              <div class="preset-chips">
+                <button class="chip" data-query="What is the compute-optimal token-to-parameter ratio according to the Chinchilla frontier in the AI scaling report?">
+                  🧠 AI Scaling Laws
+                </button>
+                <button class="chip" data-query="What gate fidelity was achieved for two-qubit Rydberg gates in the neutral-atom quantum processor?">
+                  ⚛️ Quantum Gate Fidelity
+                </button>
+                <button class="chip" data-query="What was the median progression-free survival (PFS) in the Syntheximab trial compared to the placebo group?">
+                  🧬 Biopharma PFS Rate
+                </button>
+                <button class="chip" data-query="What was the Q4 2025 revenue and year-over-year growth rate for the Merchant Working Capital segment?">
+                  📈 FinTech Revenue
+                </button>
+                <button class="chip" data-query="What are the RPO and RTO guarantees for the Platinum Mission-Critical tier in the cloud SLA matrix?">
+                  🛡️ Cloud SLA Tiers
+                </button>
+                <button class="chip chip-negative" data-query="What were the sales figures for Tesla Model Y in Europe during the first quarter of 2024?">
+                  ⛔ Test Out-of-Scope Refusal
+                </button>
+              </div>
+            </div>
+
+            <!-- Quick Agent Stats -->
+            <div class="quick-stats-panel">
+              <div class="stat-mini-item">
+                <span class="mini-label">Retriever</span>
+                <span class="mini-val">BM25 + Dense Cosine</span>
+              </div>
+              <div class="stat-mini-item">
+                <span class="mini-label">Fusion Method</span>
+                <span class="mini-val">RRF (k=60)</span>
+              </div>
+              <div class="stat-mini-item">
+                <span class="mini-label">Citation Protocol</span>
+                <span class="mini-val">Strict Claim Anchors</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Middle Column: Synthesized Answer & Verification -->
+          <div class="synthesis-panel glass-card">
+            <div class="synthesis-header">
+              <div class="synthesis-title-row">
+                <h3>Research Synthesis & Findings</h3>
+                <div id="status-tag" class="status-tag tag-ready">Ready</div>
+              </div>
+              
+              <!-- Metrics Bar -->
+              <div id="metrics-bar" class="metrics-bar hidden">
+                <div class="metric-badge">
+                  <span class="m-title">Citation Faithfulness</span>
+                  <span class="m-value" id="val-faithfulness">100%</span>
+                </div>
+                <div class="metric-badge">
+                  <span class="m-title">Claim Coverage</span>
+                  <span class="m-value" id="val-coverage">100%</span>
+                </div>
+                <div class="metric-badge">
+                  <span class="m-title">Latency</span>
+                  <span class="m-value" id="val-latency">0.00s</span>
+                </div>
+                <div class="metric-badge">
+                  <span class="m-title">Citations Verified</span>
+                  <span class="m-value" id="val-citations">0</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Synthesized Content Area -->
+            <div id="answer-container" class="answer-container">
+              <div class="empty-placeholder">
+                <div class="placeholder-icon">🔬</div>
+                <h4>OmniCite Research Lab is Ready</h4>
+                <p>Select a preset question on the left or type your own research query to see real-time hybrid retrieval and claim-level citations.</p>
+              </div>
+            </div>
+
+            <!-- Sources Cited Footer -->
+            <div id="sources-cited-bar" class="sources-cited-bar hidden">
+              <h4>Cited Sources in Synthesis</h4>
+              <div id="sources-cited-tags" class="cited-tags-list"></div>
+            </div>
+          </div>
+
+          <!-- Right Column: Source Passage Inspector Drawer -->
+          <div class="inspector-panel glass-card">
+            <div class="panel-header">
+              <h3>Source Passage Inspector</h3>
+              <span class="sub-header-text">Click any citation badge to highlight</span>
+            </div>
+
+            <div id="inspector-content" class="inspector-content">
+              <div class="inspector-empty">
+                <span class="icon">🔍</span>
+                <p>Retrieved source passages and similarity score breakdowns will appear here.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- TAB 2: DOCUMENT CORPUS -->
+      <section id="corpus-tab" class="tab-view">
+        <div class="corpus-layout">
+          <div class="corpus-header-card glass-card">
+            <div class="header-info">
+              <h2>Indexed Research Corpus</h2>
+              <p>Manage loaded research papers, clinical reports, financial datasets, and SLA policies.</p>
+            </div>
+            
+            <div class="upload-box">
+              <input type="file" id="file-upload-input" accept=".pdf,.txt,.md,.csv,.json" class="file-hidden">
+              <label for="file-upload-input" class="btn-primary">
+                <span>📁 Upload New Document</span>
+              </label>
+              <span id="upload-status" class="upload-status-text"></span>
+            </div>
+          </div>
+
+          <div class="docs-table-container glass-card">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Document Title</th>
+                  <th>File Name</th>
+                  <th>Type</th>
+                  <th>Size</th>
+                  <th>Semantic Chunks</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="docs-table-body">
+                <tr><td colspan="6" class="table-loading">Loading indexed documents...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: BENCHMARK SCORECARD -->
+      <section id="benchmark-tab" class="tab-view">
+        <div class="benchmark-layout">
+          <div class="benchmark-header-card glass-card">
+            <div class="header-info">
+              <h2>Agent Benchmark Scorecard</h2>
+              <p>12-Question Evaluation Suite measuring Grounding Faithfulness, Refusal Accuracy, and Claim Coverage.</p>
+            </div>
+            <button id="btn-run-benchmark" class="btn-secondary">
+              <span>🔄 Run Live Benchmark Evaluation</span>
+            </button>
+          </div>
+
+          <div class="scorecard-summary-grid">
+            <div class="summary-metric-card glass-card">
+              <span class="sm-label">Citation Faithfulness</span>
+              <span class="sm-value" id="bench-faithfulness">100.0%</span>
+              <span class="sm-sub">Zero Hallucinated Claims</span>
+            </div>
+            <div class="summary-metric-card glass-card">
+              <span class="sm-label">Citation Coverage</span>
+              <span class="sm-value" id="bench-coverage">100.0%</span>
+              <span class="sm-sub">All Factual Claims Grounded</span>
+            </div>
+            <div class="summary-metric-card glass-card">
+              <span class="sm-label">Negative Refusal Accuracy</span>
+              <span class="sm-value" id="bench-refusal">100.0%</span>
+              <span class="sm-sub">100% Out-of-Scope Rejection</span>
+            </div>
+            <div class="summary-metric-card glass-card">
+              <span class="sm-label">Average Latency</span>
+              <span class="sm-value" id="bench-latency">0.005s</span>
+              <span class="sm-sub">Sub-second Hybrid Retrieval</span>
+            </div>
+          </div>
+
+          <div class="benchmark-table-container glass-card">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Category</th>
+                  <th>Benchmark Question</th>
+                  <th>Target Corpus</th>
+                  <th>Faithfulness</th>
+                  <th>Coverage</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="benchmark-table-body">
+                <tr><td colspan="7" class="table-loading">Loading benchmark results...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
