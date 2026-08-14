@@ -1,4 +1,4 @@
-# Rooman AI Challenge — Submission Form Details
+**GitHub Repository URL**: `https://github.com/SaiyadIbrahimN/rooman-ai-challenge`
 
 **Candidate Track**: Junior AI Research Associate (Selection Round)  
 **Agent Chosen**: Category 4 — Research Agent (with Citations) [Advanced]  
